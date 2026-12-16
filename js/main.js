@@ -39,14 +39,17 @@ function updateOpenStatus() {
 }
 updateOpenStatus();
 
-// ---------- 2. Mapa ładowana dopiero po kliknięciu ----------
+// ---------- 2. Mapa Google ładowana dopiero po kliknięciu ----------
+// Zapytanie mapy bierzemy z atrybutu data-map-query w HTML.
+// Prawdziwy klient: wpisz tam dokładną nazwę firmy + adres (tak jak w wizytówce Google),
+// wtedy mapa pokaże pinezkę z nazwą firmy.
 const map = document.querySelector('[data-map]');
 map?.querySelector('[data-map-load]')?.addEventListener('click', () => {
   const iframe = document.createElement('iframe');
-  // Prawdziwy klient: ustawić bbox wokół adresu i dodać &marker=SZER,DŁUG
-  iframe.src = 'https://www.openstreetmap.org/export/embed.html?bbox=18.58,54.32,18.72,54.39&layer=mapnik';
-  iframe.title = 'Mapa dojazdu do warsztatu';
-  iframe.loading = 'lazy';
+  iframe.src = `https://www.google.com/maps?q=${encodeURIComponent(map.dataset.mapQuery)}&z=13&output=embed`;
+  iframe.title = 'Mapa Google: dojazd do warsztatu';
+  iframe.referrerPolicy = 'no-referrer-when-downgrade';
+  iframe.allowFullscreen = true;
   map.replaceChildren(iframe);
   map.classList.add('loaded');
 });
