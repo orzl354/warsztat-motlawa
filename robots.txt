@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://warsztat-motlawa.pages.dev/sitemap.xml

@@ -1,0 +1,13 @@
+# Sekrety: nigdy do repo
+.env
+.env.*
+!.env.example
+
+# Śmieci systemowe i edytora
+.DS_Store
+.vscode/
+.idea/
+
+# Narzędzia
+node_modules/
+.wrangler/

@@ -1,0 +1,15 @@
+# Nagłówki dla Cloudflare Pages.
+# Portfolio: firma fikcyjna, więc nie chcemy jej w Google -> noindex.
+# U prawdziwego klienta USUNĄĆ linię X-Robots-Tag.
+/*
+  X-Robots-Tag: noindex
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/css/*
+  Cache-Control: public, max-age=3600
+/js/*
+  Cache-Control: public, max-age=3600
+/img/*
+  Cache-Control: public, max-age=604800
